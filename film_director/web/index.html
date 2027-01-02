@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="editor-token" content="__EDITOR_TOKEN__">
+  <title>AI Film Director — Shot planner</title>
+  <link rel="stylesheet" href="/editor.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="identity"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="7" width="28" height="24" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 15h28M10 7l6 8M23 7l6 8M15 20l8 4-8 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><h1>AI Film Director</h1><p>Shot planner <span class="version">v__VERSION__</span></p></div></div>
+    <div class="actions">
+      <button id="new-plan" class="secondary">New plan</button>
+      <button id="import-plan" class="secondary">Open JSON</button>
+      <button id="save-plan" class="secondary" disabled>Save JSON</button>
+      <button id="export-csv" class="primary" disabled>Export CSV</button>
+      <input id="file-input" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="project-bar" aria-label="Project settings">
+      <div class="project-name field"><label for="project-title">Project</label><input id="project-title" value="" autocomplete="off" placeholder="Project title"></div>
+      <div class="field compact"><label for="fps">FPS</label><input id="fps" type="number" min="1" max="120" step="1"></div>
+      <div class="field target"><label for="target-frames">Target frames</label><input id="target-frames" type="number" min="1" step="1"></div>
+      <button class="secondary fit" id="fit-target">Fit target to timeline</button>
+      <div class="project-stats"><span id="shot-count" class="stat">0 shots</span><span id="total-time" class="stat">00:00:00:00</span><span class="local-dot">Local session</span></div>
+    </section>
+    <section class="timeline-panel" aria-labelledby="timeline-title">
+      <div class="panel-top"><h2 id="timeline-title">Timeline</h2><div class="timeline-meta"><span id="timeline-duration"></span><button id="reflow" class="text-button">Reflow cuts</button></div></div>
+      <div id="ruler" class="ruler" aria-hidden="true"></div>
+      <div class="timeline-track" id="timeline-track" aria-label="Picture timeline"></div>
+      <div class="timeline-foot"><span id="timeline-hint">Click a shot to edit it.</span><span id="save-status" role="status">Loading…</span></div>
+    </section>
+    <div id="workspace" class="workspace">
+      <aside class="shots-panel panel" aria-labelledby="shots-title">
+        <div class="panel-top"><h2 id="shots-title">Shots</h2><button id="add-shot" class="primary small">+ Add shot</button></div>
+        <div id="shots-list" class="shots-list"></div>
+        <div class="samples"><h3>Sample projects</h3><button id="demo" class="secondary">Clean example</button><button id="broken" class="secondary">Continuity errors</button></div>
+      </aside>
+      <section class="inspector panel" aria-labelledby="inspector-title">
+        <div class="panel-top inspector-top"><div><h2 id="inspector-title">Shot details</h2><p id="shot-subtitle" class="muted"></p></div><div class="inspector-actions"><button id="move-up" class="icon-button" title="Move earlier and retime" aria-label="Move earlier and retime">↑</button><button id="move-down" class="icon-button" title="Move later and retime" aria-label="Move later and retime">↓</button><button id="delete-shot" class="danger small">Delete</button></div></div>
+        <div id="inspector-body">
+          <div class="form-grid">
+            <div class="field"><label for="shot-id">Shot ID</label><input id="shot-id" autocomplete="off"></div>
+            <div class="field"><label for="scene-id">Scene ID</label><input id="scene-id" autocomplete="off"></div>
+            <div class="field"><label for="start-frame">Start frame</label><input id="start-frame" type="number" min="0" step="1"></div>
+            <div class="field"><label for="end-frame">End frame (exclusive)</label><input id="end-frame" type="number" min="1" step="1"></div>
+            <div class="field wide"><label for="action">Visible action</label><textarea id="action" rows="2"></textarea></div>
+            <div class="field wide"><label for="camera">Camera / framing</label><textarea id="camera" rows="2"></textarea></div>
+          </div>
+          <div class="section-heading"><h3>Transition into shot</h3></div>
+          <div class="form-grid">
+            <div class="field"><label for="transition">Type</label><select id="transition"><option value="start">Start</option><option value="cut">Continuous cut</option><option value="time_jump">Time jump</option><option value="scene_change">Scene change</option></select></div>
+            <div class="field" id="reason-field"><label for="transition-reason">Reason</label><input id="transition-reason" placeholder="Why does the state change?"></div>
+          </div>
+          <div class="section-heading states-heading"><div><h3>Continuity states</h3><p class="muted">Compare the previous exit with this entry.</p></div><button id="copy-previous" class="secondary small">Use previous exit</button></div>
+          <div class="state-grid" id="state-grid">
+            <span aria-hidden="true"></span><div class="state-col-title">Entry</div><div class="state-col-title">Exit</div>
+          </div>
+          <details id="exception-section"><summary>Intentional cut exceptions</summary><p class="muted">Explain each planned mismatch. Leave other fields empty.</p><div id="exception-grid" class="form-grid"></div></details>
+        </div>
+      </section>
+      <aside class="review-panel panel" aria-labelledby="review-title">
+        <div class="panel-top"><h2 id="review-title">Continuity review</h2><button id="validate" class="secondary small">Check</button></div>
+        <div class="review-stats" id="review-stats">
+          <div class="count error"><span id="error-count">—</span><small>Errors</small></div><div class="count warn"><span id="warning-count">—</span><small>Warnings</small></div>
+        </div>
+        <p id="review-summary" role="status" class="review-summary">Waiting for plan.</p>
+        <div id="issues-list" class="issues-list"></div>
+        <div class="review-note">Checks the declared shot plan, not the video itself. Confirm footage and sound in the final edit.</div>
+      </aside>
+    </div>
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+  </main>
+  <footer><span>AI Film Director · MIT</span><span>Files stay on this computer.</span></footer>
+</body>
+</html>
