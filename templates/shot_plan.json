@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "title": "Untitled scene",
+  "fps": 24,
+  "target_frames": 48,
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "SCENE_01",
+      "start_frame": 0,
+      "end_frame": 48,
+      "action": "Describe visible action.",
+      "camera": "Describe framing and camera behavior.",
+      "transition": {
+        "type": "start"
+      },
+      "entry": {
+        "location": null,
+        "position": null,
+        "costume": null,
+        "prop": null,
+        "movement": null,
+        "screen_direction": null,
+        "lighting": null,
+        "sound": null
+      },
+      "exit": {
+        "location": null,
+        "position": null,
+        "costume": null,
+        "prop": null,
+        "movement": null,
+        "screen_direction": null,
+        "lighting": null,
+        "sound": null
+      }
+    }
+  ]
+}

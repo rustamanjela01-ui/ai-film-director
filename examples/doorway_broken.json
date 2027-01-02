@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "title": "The Doorway — deliberate mistakes",
+  "fps": 24,
+  "target_frames": 192,
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "OFFICE",
+      "start_frame": 0,
+      "end_frame": 72,
+      "action": "Approaches a closed office door and raises the key.",
+      "camera": "Wide profile, static.",
+      "transition": {
+        "type": "start"
+      },
+      "entry": {
+        "location": "OFFICE_A",
+        "position": "hallway outside door",
+        "costume": "COAT_GREY",
+        "prop": "key in right hand; door closed",
+        "movement": "standing still",
+        "screen_direction": "left to right",
+        "lighting": "window daylight from left",
+        "sound": "quiet hallway room tone"
+      },
+      "exit": {
+        "location": "OFFICE_A",
+        "position": "at door",
+        "costume": "COAT_GREY",
+        "prop": "key in right hand; door closed",
+        "movement": "right hand raised",
+        "screen_direction": "left to right",
+        "lighting": "window daylight from left",
+        "sound": "quiet hallway room tone"
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "OFFICE",
+      "start_frame": 75,
+      "end_frame": 120,
+      "action": "Turns the key and opens the door.",
+      "camera": "Insert of the key and handle, static.",
+      "transition": {
+        "type": "cut"
+      },
+      "entry": {
+        "location": "OFFICE_A",
+        "position": "at door",
+        "costume": "COAT_GREY",
+        "prop": "key in left hand; door open",
+        "movement": "right hand raised",
+        "screen_direction": "left to right",
+        "lighting": "window daylight from left",
+        "sound": "quiet hallway room tone"
+      },
+      "exit": {
+        "location": "OFFICE_A",
+        "position": "at door",
+        "costume": "COAT_GREY",
+        "prop": "key in right hand; door open",
+        "movement": "right hand on open door",
+        "screen_direction": "left to right",
+        "lighting": "window daylight from left",
+        "sound": "quiet hallway room tone"
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "OFFICE",
+      "start_frame": 120,
+      "end_frame": 192,
+      "action": "Steps through the doorway and stops.",
+      "camera": "Medium from the established side, subtle follow.",
+      "transition": {
+        "type": "cut"
+      },
+      "entry": {
+        "location": "OFFICE_A",
+        "position": "at door",
+        "costume": "COAT_BLACK",
+        "prop": "key in right hand; door open",
+        "movement": "right hand on open door",
+        "screen_direction": "left to right",
+        "lighting": "unknown",
+        "sound": "quiet hallway room tone"
+      },
+      "exit": {
+        "location": "OFFICE_A",
+        "position": "just inside doorway",
+        "costume": "COAT_GREY",
+        "prop": "key in right hand; door open",
+        "movement": "standing inside with door open",
+        "screen_direction": "left to right",
+        "lighting": "window daylight from left",
+        "sound": "quiet hallway room tone"
+      }
+    }
+  ]
+}
